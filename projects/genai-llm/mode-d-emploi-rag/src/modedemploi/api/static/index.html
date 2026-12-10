@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeune Actif, mode d'emploi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23a8461f%22/%3E%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%229%22%20fill%3D%22%23f6b26b%22/%3E%20%20%3Cg%20stroke%3D%22%23f6b26b%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%20%20%20%20%3Cpath%20d%3D%22M32%2010v4M18%2016l3%203M46%2016l-3%203M13%2028h4M47%2028h4%22/%3E%20%20%3C/g%3E%20%20%3Cpath%20d%3D%22M10%2033c7-3%2015-3%2022%202v19c-7-5-15-5-22-2z%22%20fill%3D%22%23fff8ef%22/%3E%20%20%3Cpath%20d%3D%22M54%2033c-7-3-15-3-22%202v19c7-5%2015-5%2022-2z%22%20fill%3D%22%23fde9d3%22/%3E%20%20%3Cpath%20d%3D%22M32%2035v19%22%20stroke%3D%22%23a8461f%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+<style>
+  /* Palette chaude, contrastes vérifiés AA (texte ≥ 4,5:1) */
+  :root {
+    --fond: #fbf5ec; --carte: #ffffff; --encre: #2b211c; --doux: #6b5548; --trait: #ecdcc8;
+    --accent: #a8461f; --accent-fonce: #8a3b1a; --accent-clair: #fbe7da;
+    --ok: #2f6a42; --ok-clair: #e4f1e6; --attention: #7a4f00; --attention-clair: #fbeed0;
+    --stop: #9a2f2f; --stop-clair: #f8e1de;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre);
+         font: 18px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .evitement { position: absolute; left: -999px; }
+  .evitement:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; border-radius: 8px; z-index: 1; }
+  header { background: linear-gradient(135deg, #f3c9a4 0%, #f7dcc0 55%, #fbeed0 100%); border-bottom: 1px solid var(--trait); }
+  .entete { max-width: 740px; margin: 0 auto; padding: 36px 20px 30px; }
+  .marque { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .logo { width: 64px; height: 64px; flex: none; box-shadow: 0 4px 14px rgba(168, 70, 31, 0.25); border-radius: 16px; }
+  h1 span { color: var(--accent-fonce); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0; color: #3a2418; }
+  .sous-titre { margin: 0; font-size: 1.08rem; color: #4a3a2a; max-width: 56ch; }
+  main { max-width: 740px; margin: 0 auto; padding: 26px 20px 48px; }
+  .bandeau { background: var(--attention-clair); border: 1px solid #efd9a6; color: #4a3a2a;
+             border-radius: 14px; padding: 14px 18px; font-size: 0.95rem; margin-bottom: 24px; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 18px; padding: 24px;
+           box-shadow: 0 2px 10px rgba(122, 79, 0, 0.06); }
+  .etiquette { font-weight: 700; font-size: 1rem; margin: 0 0 10px; display: block; }
+  .pays { display: flex; gap: 12px; margin-bottom: 22px; }
+  .pays button { flex: 1; min-height: 52px; border-radius: 14px; border: 2px solid var(--trait);
+                 background: #fffaf4; font: inherit; font-weight: 700; cursor: pointer; color: var(--encre); }
+  .pays button:hover { border-color: #e2b893; }
+  .pays button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-clair); color: var(--accent-fonce); }
+  .pays button[aria-pressed="true"]::before { content: "✓ "; }
+  textarea { width: 100%; min-height: 110px; resize: vertical; padding: 14px; border-radius: 14px;
+             border: 2px solid var(--trait); font: inherit; color: var(--encre); background: #fffdfa; }
+  textarea::placeholder { color: #8a7566; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .exemples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .exemples button { border: 1px solid var(--trait); background: var(--fond); border-radius: 999px; min-height: 40px;
+                     padding: 6px 14px; font: inherit; font-size: 0.9rem; cursor: pointer; color: var(--doux); }
+  .exemples button:hover { background: var(--accent-clair); color: var(--accent-fonce); }
+  .ligne { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .envoyer { background: var(--accent); color: #fff; border: 0; border-radius: 14px; min-height: 52px; padding: 0 28px;
+             font: inherit; font-weight: 700; cursor: pointer; }
+  .envoyer:hover:not(:disabled) { background: var(--accent-fonce); }
+  .envoyer:disabled { background: #c9b6a6; cursor: not-allowed; }
+  .aide { color: var(--doux); font-size: 0.95rem; }
+  #resultat { margin-top: 24px; }
+  .badge { display: inline-block; font-size: 0.88rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .b-repondre { background: var(--ok-clair); color: var(--ok); }
+  .b-renvoyer { background: var(--attention-clair); color: var(--attention); }
+  .b-refuser, .b-erreur { background: var(--stop-clair); color: var(--stop); }
+  .b-preciser_pays { background: var(--accent-clair); color: var(--accent-fonce); }
+  .texte { white-space: pre-wrap; margin: 0 0 14px; }
+  .renvoi { border-left: 4px solid #e2a55c; background: #fffaf0; border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 0 0 16px; }
+  h2 { font-size: 1.08rem; margin: 20px 0 10px; }
+  .sources { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .sources li { border: 1px solid var(--trait); border-radius: 14px; padding: 12px 14px; background: #fffdfa; }
+  .sources a { color: var(--accent-fonce); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .sources a:hover { color: var(--accent); }
+  .meta { color: var(--doux); font-size: 0.88rem; }
+  details { margin-top: 6px; } summary { cursor: pointer; color: var(--doux); font-size: 0.88rem; }
+  .extrait { font-size: 0.92rem; color: #4a3a2a; white-space: pre-wrap; margin: 8px 0 0; }
+  .attente { display: flex; align-items: center; gap: 12px; color: var(--doux); }
+  .point { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; transform: scale(0.8); } }
+  @media (prefers-reduced-motion: reduce) { .point { animation: none; } }
+  footer { max-width: 740px; margin: 0 auto; padding: 0 20px 40px; color: var(--doux); font-size: 0.88rem; }
+  @media (max-width: 520px) { body { font-size: 17px; } h1 { font-size: 1.6rem; } .logo { width: 52px; height: 52px; } .carte { padding: 18px; } }
+</style>
+</head>
+<body>
+<a class="evitement" href="#question">Aller à la question</a>
+<header>
+  <div class="entete">
+    <div class="marque"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" class="logo">
+  <rect width="64" height="64" rx="16" fill="#a8461f"/>
+  <circle cx="32" cy="27" r="9" fill="#f6b26b"/>
+  <g stroke="#f6b26b" stroke-width="3" stroke-linecap="round">
+    <path d="M32 10v4M18 16l3 3M46 16l-3 3M13 28h4M47 28h4"/>
+  </g>
+  <path d="M10 33c7-3 15-3 22 2v19c-7-5-15-5-22-2z" fill="#fff8ef"/>
+  <path d="M54 33c-7-3-15-3-22 2v19c7-5 15-5 22-2z" fill="#fde9d3"/>
+  <path d="M32 35v19" stroke="#a8461f" stroke-width="2"/>
+</svg><h1>Jeune Actif, <span>mode d'emploi</span></h1></div>
+    <p class="sous-titre">Premier emploi, alternance ou stage : pose ta question sur tes droits au travail, en France ou au Gabon. Chaque réponse cite le texte officiel.</p>
+  </div>
+</header>
+<main>
+  <div class="bandeau" role="note">
+    <strong>Démonstrateur.</strong> Les réponses sont des informations générales, pas un conseil juridique.
+    Lors de l'évaluation, environ 5 % des affirmations n'étaient pas appuyées par la source :
+    vérifie toujours le texte cité avant d'agir.
+  </div>
+
+  <form class="carte" id="formulaire">
+    <span class="etiquette" id="etiquette-pays">1. Ton pays de travail</span>
+    <div class="pays" role="group" aria-labelledby="etiquette-pays">
+      <button type="button" data-pays="FR" aria-pressed="false">France</button>
+      <button type="button" data-pays="GA" aria-pressed="false">Gabon</button>
+    </div>
+
+    <label class="etiquette" for="question">2. Ta question</label>
+    <textarea id="question" maxlength="500" placeholder="Par exemple : combien de jours de congés payés ai-je par mois ?" aria-describedby="aide"></textarea>
+    <div class="exemples" id="exemples"></div>
+
+    <div class="ligne">
+      <button class="envoyer" type="submit" id="envoyer" disabled>Demander</button>
+      <span class="aide" id="aide" aria-live="polite">Choisis d'abord ton pays de travail.</span>
+    </div>
+  </form>
+
+  <section id="resultat" aria-live="polite"></section>
+
+</main>
+<footer>
+  <p>
+    Sources : Service-Public.gouv.fr / DILA (Licence Ouverte v2.0) ; Loi n°022/2021 portant Code du travail
+    en République gabonaise, Journal officiel n°139. Projet de portfolio, réponses générées par un LLM à partir de ces textes.
+  </p>
+</footer>
+
+<script>
+const EXEMPLES = {
+  FR: ["Combien dure la période d'essai d'un CDI ?", "Mon stage de 3 mois doit-il être payé ?", "Comment saisir les prud'hommes ?"],
+  GA: ["Combien de jours de congé par mois ?", "Mon employeur peut-il rompre ma période d'essai sans préavis ?", "Que faire en cas de harcèlement au travail ?"],
+};
+const LIBELLES = {
+  repondre: "Réponse sourcée", renvoyer: "À vérifier auprès d'un organisme",
+  refuser: "Hors du champ de l'assistant", preciser_pays: "Pays à préciser",
+};
+let pays = null;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; };
+
+function majEtat() {
+  const q = $("question").value.trim();
+  $("envoyer").disabled = !pays || q.length < 3;
+  $("aide").textContent = !pays ? "Choisis d'abord ton pays de travail." : (q.length < 3 ? "Écris ta question." : "");
+}
+
+document.querySelectorAll(".pays button").forEach((b) => b.addEventListener("click", () => {
+  pays = b.dataset.pays;
+  document.querySelectorAll(".pays button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  const zone = $("exemples"); zone.replaceChildren();
+  EXEMPLES[pays].forEach((t) => {
+    const c = el("button", null, t); c.type = "button";
+    c.addEventListener("click", () => { $("question").value = t; majEtat(); });
+    zone.append(c);
+  });
+  majEtat();
+}));
+$("question").addEventListener("input", majEtat);
+
+function afficherSources(liste) {
+  const ul = el("ul", "sources");
+  liste.forEach((s) => {
+    const li = el("li");
+    if (s.url) { const a = el("a", null, s.titre); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
+    else li.append(el("strong", null, s.titre));
+    const infos = [s.id, s.date ? "version du " + new Date(s.date).toLocaleDateString("fr-FR") : null].filter(Boolean).join(" · ");
+    li.append(el("div", "meta", infos));
+    if (s.extrait) { const d = el("details"); d.append(el("summary", null, "Voir le passage lu"), el("p", "extrait", s.extrait)); li.append(d); }
+    ul.append(li);
+  });
+  return ul;
+}
+
+$("formulaire").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const question = $("question").value.trim();
+  const zone = $("resultat");
+  $("envoyer").disabled = true;
+  const attente = el("div", "carte attente"); attente.append(el("span", "point"), el("span", null, "Je cherche dans les textes officiels, puis je rédige la réponse…"));
+  zone.replaceChildren(attente);
+  try {
+    const r = await fetch("/question", { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify({ question, pays }) });
+    const d = await r.json();
+    const carte = el("div", "carte");
+    if (!r.ok) {
+      carte.append(el("span", "badge b-erreur", "Indisponible"), el("p", "texte", d.detail && typeof d.detail === "string" ? d.detail : "Question invalide."));
+    } else {
+      carte.append(el("span", "badge b-" + d.comportement, LIBELLES[d.comportement] + " · " + d.pays_nom));
+      carte.append(el("p", "texte", d.reponse));
+      if (d.renvoi) carte.append(el("p", "renvoi", d.renvoi));
+      if (d.sources.length) { carte.append(el("h2", null, "Sources")); carte.append(afficherSources(d.sources)); }
+      d.droits_voisins.forEach((v) => {
+        carte.append(el("h2", null, "À savoir aussi"), el("p", "texte", v.texte));
+        if (v.sources.length) carte.append(afficherSources(v.sources));
+      });
+      carte.append(el("p", "meta", `Modèle : ${d.modele}${d.repli ? " (repli)" : ""} · ${d.latence_s.toString().replace(".", ",")} s`));
+    }
+    zone.replaceChildren(carte);
+  } catch (e) {
+    zone.replaceChildren(el("div", "carte", "Le serveur ne répond pas. Vérifie qu'il est lancé."));
+  } finally { majEtat(); }
+});
+</script>
+</body>
+</html>

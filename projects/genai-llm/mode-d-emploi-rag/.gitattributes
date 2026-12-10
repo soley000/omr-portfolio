@@ -1,0 +1,2 @@
+# Le jeu d evaluation est fige par son empreinte SHA-256 : git ne doit jamais toucher a ses fins de ligne.
+evaluation/*.yaml -text

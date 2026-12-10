@@ -1,0 +1,11 @@
+# Couleurs chaudes de la démo (mêmes que la page FastAPI)
+[theme]
+base = "light"
+primaryColor = "#a8461f"
+backgroundColor = "#fbf5ec"
+secondaryBackgroundColor = "#fbe7da"
+textColor = "#2b211c"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

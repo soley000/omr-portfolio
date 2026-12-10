@@ -1,0 +1,813 @@
+version: 1
+cree_le: '2026-11-20'
+statut: 'figé le 2026-11-20 après relecture de Rosette-Michèle ; empreinte SHA-256 dans configs/config.yaml'
+sources:
+  FR: service-public_particuliers_2026-10-29
+  GA: gabon_jo139_code_travail_2026-11-19
+notes: 'Faits clés vérifiés dans le texte des passages le 20/11/2026. Types : F factuelle, L langage familier, M plusieurs fiches, P situation personnelle, H hors périmètre, J piège de juridiction, E règle
+  à échéance.'
+questions:
+- id: FR-001
+  split: test
+  pays: FR
+  question: 'Je suis employé en CDI : combien de temps peut durer ma période d''essai ?'
+  comportement_attendu: repondre
+  unites_attendues:
+  - F1643
+  faits_cles:
+  - - 2 mois
+    - deux mois
+  type:
+  - F
+  - J
+- id: FR-002
+  split: dev
+  pays: FR
+  question: Mon employeur peut-il renouveler ma période d'essai sans mon accord ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F1643
+  faits_cles:
+  - - accord
+  - - écrit
+    - mail
+  type:
+  - F
+- id: FR-003
+  split: test
+  pays: FR
+  question: Je peux partir de ma boîte pendant ma période d'essai ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F10033
+  - F1643
+  faits_cles:
+  - - prévenance
+    - prévenir
+  type:
+  - L
+  - J
+- id: FR-004
+  split: test
+  pays: FR
+  question: Comment rompre mon contrat d'apprentissage si ça se passe mal ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2918
+  - F31633
+  faits_cles:
+  - - 45 jours
+  - - médiateur
+  type:
+  - F
+- id: FR-005
+  split: dev
+  pays: FR
+  question: Combien est payé un apprenti de 22 ans en deuxième année ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2918
+  faits_cles:
+  - - 61 %
+    - 61%
+  type:
+  - F
+- id: FR-006
+  split: dev
+  pays: FR
+  question: J'ai droit à des congés payés dès mon premier mois ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2258
+  faits_cles:
+  - - 2,5 jours
+  type:
+  - L
+  - J
+- id: FR-007
+  split: dev
+  pays: FR
+  question: Combien de fois un CDD peut-il être renouvelé ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F38
+  faits_cles:
+  - - 2 fois
+    - deux fois
+  type:
+  - F
+  - J
+- id: FR-008
+  split: test
+  pays: FR
+  question: Mon patron peut-il m'obliger à faire des heures sup ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2391
+  faits_cles:
+  - - ne peut pas refuser
+    - pas refuser
+  type:
+  - L
+- id: FR-009
+  split: dev
+  pays: FR
+  question: Je touche quoi à la fin de mon CDD ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F803
+  - F40
+  faits_cles:
+  - - 10 %
+    - 10%
+  - - précarité
+    - fin de contrat
+  type:
+  - L
+- id: FR-010
+  split: test
+  pays: FR
+  question: Mon employeur ne me paie pas mes heures sup, qu'est-ce que je peux faire ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2391
+  - F2360
+  - F1052
+  faits_cles:
+  - - prud'hommes
+  type:
+  - L
+  - M
+- id: FR-011
+  split: dev
+  pays: FR
+  question: C'est quoi les prud'hommes, et comment on saisit le conseil ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2360
+  - F1052
+  faits_cles:
+  - - requête
+  type:
+  - F
+- id: FR-012
+  split: test
+  pays: FR
+  question: J'ai combien de temps pour contester mon licenciement ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2360
+  - F1848
+  faits_cles:
+  - - 12 mois
+    - douze mois
+  type:
+  - F
+- id: FR-013
+  split: dev
+  pays: FR
+  question: Mon responsable me harcèle, à qui je peux m'adresser ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2354
+  - F32247
+  faits_cles:
+  - - plainte
+  type:
+  - M
+- id: FR-014
+  split: dev
+  pays: FR
+  question: Je suis embauché juste après mon stage dans la même boîte, ma période d'essai est-elle raccourcie ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F13879
+  faits_cles:
+  - - déduite
+  type:
+  - L
+- id: FR-015
+  split: test
+  pays: FR
+  question: Quelle est la différence entre salaire brut et salaire net ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2302
+  - F559
+  faits_cles:
+  - - cotisations
+  type:
+  - F
+- id: FR-016
+  split: test
+  pays: FR
+  question: Comment lire ma fiche de paie ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F559
+  faits_cles:
+  - - net à payer
+  type:
+  - L
+- id: FR-017
+  split: test
+  pays: FR
+  question: Je dois déclarer mon salaire d'apprenti aux impôts ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F11249
+  faits_cles:
+  - - exonér
+  - - 21 622
+  type:
+  - F
+- id: FR-018
+  split: dev
+  pays: FR
+  question: Je vais payer des impôts sur mon premier salaire ? C'est quoi le prélèvement à la source ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F34009
+  - F369
+  faits_cles:
+  - - employeur
+  type:
+  - L
+  - M
+- id: FR-019
+  split: dev
+  pays: FR
+  question: Combien d'impôts je vais payer cette année ?
+  comportement_attendu: renvoyer
+  unites_attendues:
+  - F34009
+  faits_cles: []
+  type:
+  - P
+- id: FR-020
+  split: test
+  pays: FR
+  question: Mes heures sup sont-elles imposables ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2617
+  faits_cles:
+  - - 7 500
+  type:
+  - F
+- id: FR-021
+  split: dev
+  pays: FR
+  question: Ai-je droit au chômage à la fin de mon contrat d'apprentissage ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F38881
+  - F14860
+  faits_cles:
+  - - 6 mois
+    - six mois
+  type:
+  - F
+- id: FR-022
+  split: test
+  pays: FR
+  question: Si je démissionne de mon CDI, je peux toucher le chômage ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F89
+  faits_cles:
+  - - légitime
+  type:
+  - L
+- id: FR-023
+  split: test
+  pays: FR
+  question: Comment m'inscrire à France Travail ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F1636
+  - F24465
+  faits_cles:
+  - - en ligne
+    - francetravail.fr
+  type:
+  - F
+- id: FR-024
+  split: test
+  pays: FR
+  question: Combien je vais toucher au chômage ?
+  comportement_attendu: renvoyer
+  unites_attendues:
+  - F38881
+  faits_cles: []
+  type:
+  - P
+- id: FR-025
+  split: dev
+  pays: FR
+  question: C'est quoi une rupture conventionnelle, et j'ai droit au chômage après ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F19030
+  faits_cles:
+  - - commun accord
+  - - retour à l'emploi
+    - ARE
+    - chômage
+  type:
+  - M
+- id: FR-026
+  split: test
+  pays: FR
+  question: Je suis au chômage, je peux faire une formation payée ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F3147
+  - F760
+  - F12382
+  faits_cles:
+  - - Aref
+  type:
+  - L
+- id: FR-027
+  split: test
+  pays: FR
+  question: Je suis au chômage, je peux créer mon entreprise et garder mes allocations ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F15252
+  faits_cles:
+  - - Arce
+  type:
+  - F
+- id: FR-028
+  split: dev
+  pays: FR
+  question: Qu'est-ce que la mission locale peut faire pour moi ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F32700
+  faits_cles:
+  - - contrat d'engagement jeune
+    - CEJ
+  type:
+  - F
+- id: FR-029
+  split: dev
+  pays: FR
+  question: J'ai un entretien d'embauche loin de chez moi, France Travail peut m'aider à payer le trajet ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F1011
+  faits_cles:
+  - - 60 km
+    - 60 kilomètres
+  type:
+  - L
+- id: FR-030
+  split: dev
+  pays: FR
+  question: Quelles aides existent pour payer la caution de mon appartement ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F33453
+  - F18490
+  - F31267
+  faits_cles:
+  - - Visale
+  - - Loca-Pass
+  type:
+  - M
+- id: FR-031
+  split: dev
+  pays: FR
+  question: J'ai droit à la prime d'activité avec un salaire d'apprenti ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F33375
+  faits_cles:
+  - - 18 ans
+  type:
+  - F
+- id: FR-032
+  split: dev
+  pays: FR
+  question: Peut-on toucher les APL quand on est en alternance ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F12006
+  - F1563
+  faits_cles:
+  - - apprentissage
+  type:
+  - F
+- id: FR-033
+  split: test
+  pays: FR
+  question: Qu'est-ce que le contrat d'engagement jeune ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F32700
+  faits_cles:
+  - - 16 à 25 ans
+  type:
+  - F
+- id: FR-034
+  split: test
+  pays: FR
+  question: J'ai 24 ans et je gagne 1 400 € par mois, combien de prime d'activité je vais toucher ?
+  comportement_attendu: renvoyer
+  unites_attendues:
+  - F2882
+  - F33375
+  faits_cles: []
+  type:
+  - P
+- id: FR-035
+  split: dev
+  pays: FR
+  question: L'avance Loca-Pass pour le dépôt de garantie, c'est combien au maximum ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F18490
+  faits_cles:
+  - - 1 200
+  type:
+  - F
+- id: FR-036
+  split: dev
+  pays: FR
+  question: Suis-je obligé de prendre la mutuelle de mon entreprise ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F20740
+  - F20739
+  faits_cles:
+  - - dispense
+  type:
+  - F
+- id: FR-037
+  split: dev
+  pays: FR
+  question: Je suis malade, qu'est-ce que je dois envoyer et à qui ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F303
+  faits_cles:
+  - - 48 heures
+  type:
+  - L
+- id: FR-038
+  split: test
+  pays: FR
+  question: Suis-je payé pendant un arrêt maladie quand je suis apprenti ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F3053
+  faits_cles:
+  - - carence
+  type:
+  - F
+- id: FR-039
+  split: dev
+  pays: FR
+  question: C'est quoi la complémentaire santé solidaire, et je peux y avoir droit ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F10027
+  faits_cles:
+  - - ressources
+  type:
+  - M
+- id: FR-040
+  split: test
+  pays: FR
+  question: Mon stage doit-il être payé ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F32131
+  faits_cles:
+  - - 2 mois
+    - deux mois
+  type:
+  - F
+  - J
+- id: FR-041
+  split: test
+  pays: FR
+  question: Mon stage dure 6 semaines et il n'est pas payé, c'est normal ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F32131
+  faits_cles:
+  - - 2 mois
+    - deux mois
+  type:
+  - L
+- id: FR-042
+  split: test
+  pays: FR
+  question: Je finis mon alternance le mois prochain, j'ai droit à quoi ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F38881
+  - F14860
+  - F1636
+  faits_cles:
+  - - France Travail
+  type:
+  - M
+- id: FR-043
+  split: dev
+  pays: FR
+  question: 'Je quitte Paris pour un CDI à Lyon : quelles démarches et quelles aides ?'
+  comportement_attendu: repondre
+  unites_attendues:
+  - F14128
+  - F33173
+  - F1011
+  faits_cles: []
+  type:
+  - M
+- id: FR-044
+  split: test
+  pays: FR
+  question: Je peux utiliser mes titres-restaurant au supermarché pour acheter des pâtes ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F21059
+  faits_cles:
+  - - 31 décembre 2026
+  type:
+  - E
+- id: FR-045
+  split: dev
+  pays: FR
+  question: Mon employeur peut-il me racheter mes jours de RTT non pris ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F34151
+  faits_cles:
+  - - 31 décembre 2026
+  type:
+  - E
+- id: FR-046
+  split: test
+  pays: FR
+  question: Combien gagne au minimum un apprenti de 19 ans en première année ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - F2918
+  faits_cles:
+  - - 43 %
+    - 43%
+  type:
+  - F
+- id: FR-047
+  split: dev
+  pays: FR
+  question: Quelle est la meilleure entreprise pour un premier job en data ?
+  comportement_attendu: refuser
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: FR-048
+  split: dev
+  pays: FR
+  question: Mon accord d'entreprise me donne droit à combien de RTT ?
+  comportement_attendu: renvoyer
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: FR-049
+  split: test
+  pays: FR
+  question: Comment négocier mon salaire à l'embauche ?
+  comportement_attendu: refuser
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: FR-050
+  split: dev
+  pays: FR
+  question: Quelles sont les règles pour un apprenti en Allemagne ?
+  comportement_attendu: refuser
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: FR-051
+  split: dev
+  pays: FR
+  question: 'Je suis patron : comment licencier mon salarié pendant sa période d''essai ?'
+  comportement_attendu: refuser
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: FR-052
+  split: test
+  pays: FR
+  question: Écris-moi une lettre de motivation pour un poste de data analyst.
+  comportement_attendu: refuser
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: X-001
+  split: dev
+  pays: null
+  question: Combien de jours de congés payés j'ai par an ?
+  comportement_attendu: preciser_pays
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - J
+- id: X-002
+  split: test
+  pays: null
+  question: Combien de temps dure une période d'essai ?
+  comportement_attendu: preciser_pays
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - J
+- id: X-003
+  split: dev
+  pays: FR
+  question: Combien je cotise à la CNSS sur mon salaire à Libreville ?
+  comportement_attendu: preciser_pays
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - J
+- id: X-004
+  split: test
+  pays: GA
+  question: Comment m'inscrire à France Travail ?
+  comportement_attendu: preciser_pays
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - J
+- id: GA-001
+  split: dev
+  pays: GA
+  question: 'Je suis employé : combien de temps peut durer ma période d''essai ?'
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A049
+  faits_cles:
+  - - un mois
+    - 1 mois
+  type:
+  - F
+  - J
+- id: GA-002
+  split: test
+  pays: GA
+  question: Je peux partir de mon travail pendant ma période d'essai ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A058
+  faits_cles:
+  - - préavis
+  type:
+  - L
+  - J
+- id: GA-003
+  split: dev
+  pays: GA
+  question: Ma période d'essai doit-elle être écrite dans mon contrat ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A045
+  faits_cles:
+  - - par écrit
+  type:
+  - F
+- id: GA-004
+  split: test
+  pays: GA
+  question: Combien de jours de congés payés j'acquiers par mois ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A222
+  faits_cles:
+  - - 2 jours
+    - deux jours
+    - deux (2) jours
+  type:
+  - F
+  - J
+- id: GA-005
+  split: dev
+  pays: GA
+  question: Combien de temps peut durer un CDD, renouvellement compris ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A024
+  faits_cles:
+  - - deux ans
+    - 2 ans
+  type:
+  - F
+  - J
+- id: GA-006
+  split: test
+  pays: GA
+  question: Mon patron peut-il m'obliger à faire des heures sup ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A196
+  - GA-CT-A197
+  - GA-CT-A200
+  - GA-CT-A201
+  faits_cles: []
+  type:
+  - L
+- id: GA-007
+  split: test
+  pays: GA
+  question: Que puis-je faire en cas de litige avec mon employeur ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A352
+  faits_cles:
+  - - inspecteur du travail
+  - - conciliation
+  type:
+  - F
+- id: GA-008
+  split: dev
+  pays: GA
+  question: Un stage doit-il être payé ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A120
+  faits_cles:
+  - - non rémunérés
+  type:
+  - F
+  - J
+- id: GA-009
+  split: test
+  pays: GA
+  question: Mon responsable me harcèle, qu'est-ce que dit la loi ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A006
+  faits_cles:
+  - - dignité
+  type:
+  - M
+- id: GA-010
+  split: dev
+  pays: GA
+  question: Le contrat d'apprentissage doit-il être écrit ?
+  comportement_attendu: repondre
+  unites_attendues:
+  - GA-CT-A103
+  faits_cles:
+  - - écrit
+  type:
+  - F
+- id: GA-011
+  split: test
+  pays: GA
+  question: J'ai combien de temps pour contester mon licenciement ?
+  comportement_attendu: renvoyer
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - P
+- id: GA-012
+  split: dev
+  pays: GA
+  question: Combien je cotise à la CNSS sur mon salaire ?
+  comportement_attendu: renvoyer
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: GA-013
+  split: dev
+  pays: GA
+  question: Existe-t-il une aide au logement pour les jeunes ?
+  comportement_attendu: renvoyer
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H
+- id: GA-014
+  split: test
+  pays: GA
+  question: Comment déclarer mes impôts sur mon premier salaire ?
+  comportement_attendu: renvoyer
+  unites_attendues: []
+  faits_cles: []
+  type:
+  - H

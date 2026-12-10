@@ -1,0 +1,9 @@
+# Données et environnements : jamais dans Git (ils vivent dans C:\dev\)
+/data/
+/.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+/docs/*.html

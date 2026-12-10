@@ -1,0 +1,113 @@
+# Jeune Actif, mode d'emploi : paramètres du projet
+# Le dossier de données peut être remplacé par la variable d'environnement MODEDEMPLOI_DATA_DIR.
+
+paths:
+  data_dir: "C:/dev/mode-d-emploi-data"
+  raw_france: "raw/france"
+  interim_france: "interim/france"
+  processed_france: "processed/france"
+  raw_gabon: "raw/gabon"
+  processed_gabon: "processed/gabon"
+
+sources:
+  france:
+    name: "Fiches pratiques et ressources de Service-Public.gouv.fr Particuliers"
+    dataset_url: "https://www.data.gouv.fr/datasets/fiches-pratiques-et-ressources-de-service-public-gouv-fr-particuliers"
+    download_url: "https://www.data.gouv.fr/api/1/datasets/r/0ed10f28-d197-4324-97b3-037f625095ac"
+    licence: "Licence Ouverte v2.0"
+    attribution: "Service-Public.gouv.fr / DILA"
+    file_prefix: "service-public_particuliers_"
+    update_frequency: "quotidienne"
+  gabon:
+    name: "Loi n°022/2021 du 19 novembre 2021 portant Code du travail en République gabonaise"
+    short_name: "Code du travail du Gabon"
+    attribution: "Journal officiel de la République gabonaise n°139 (16 au 23 novembre 2021), pages 1620 à 1678"
+    licence: "Texte de loi publié au Journal officiel ; cité avec sa référence"
+    download_url: "https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/109996/GAB-109996.pdf"
+    download_note: "Téléchargé à la main depuis un navigateur : NATLEX refuse les téléchargements automatiques (403)."
+    consultation_url: "https://journal-officiel.ga/17956-022-2021-/"
+    file_prefix: "gabon_jo139_code_travail_"
+    date_texte: "2021-11-19"
+    first_pdf_page: 10      # page 1620 du JO : début de la loi (les pages 1613-1619 sont la décision de la Cour constitutionnelle)
+    last_pdf_page: 68       # page 1678 : fin de la loi et décret de promulgation
+    jo_page_offset: 1610    # page du JO = page du PDF + 1610
+
+# Étape 1.2 : repérage de la couverture des thèmes du projet dans les titres des fiches.
+# Mots cherchés en minuscules, sans tenir compte des accents. Liste fixée avant de voir les comptes.
+coverage_keywords:
+  contrat_droits_recours: ["periode d'essai", "contrat d'apprentissage", "cdd", "conges payes", "heures supplementaires", "licenciement", "prud'hommes", "harcelement", "demission", "rupture conventionnelle", "stage"]
+  salaire_impots: ["salaire", "bulletin de paie", "fiche de paie", "smic", "impot sur le revenu", "prelevement a la source"]
+  chomage: ["chomage", "allocation d'aide au retour a l'emploi", "france travail", "demandeur d'emploi", "mission locale", "contrat d'engagement jeune"]
+  aides_jeunes: ["prime d'activite", "aide au logement", "apl", "caution", "visale", "aide a la mobilite"]
+  sante: ["mutuelle", "complementaire sante", "arret maladie", "arret de travail", "indemnites journalieres", "carte vitale"]
+
+# Étape 1.3 : périmètre indexé (décision du 19/11/2026 : option A).
+# mode "all_with_content" : toutes les fiches avec contenu ; mode "themes" : seulement les thèmes listés
+# (option B, gardée pour l'expérience de la phase 5).
+index_scope:                # option A retenue ; l'option B (themes) a été mesurée en 5.6 (notebook 15)
+  mode: all_with_content
+  themes: ["Travail - Formation", "Argent - Impôts - Consommation", "Logement", "Social - Santé", "Famille - Scolarité"]
+
+# Découpage en passages : taille maximale d'un passage, en caractères (environ 400 à 500 mots-jetons).
+passages:
+  max_caracteres: 2000
+  # Un morceau plus court (phrase qui annonce une liste de cas) est collé au suivant.
+  min_caracteres: 300
+
+# Phase 4 : recherche par mots-clés (référence). Un index par pays : le filtre pays est structurel.
+# Réglage choisi sur le dev uniquement (notebook 07) ; k1 et b : valeurs usuelles de BM25.
+recherche:
+  bm25:
+    stemmer: french         # racinisation Snowball (« congés » = « congé ») ; null pour la désactiver
+    k1: 1.5
+    b: 0.75
+  profondeur: 20            # nombre de passages examinés pour le rang (MRR)
+
+# Phase 5 : recherche par le sens (embeddings). Modèle gratuit, local, multilingue.
+embeddings:
+  modele: intfloat/multilingual-e5-small   # 118 M de paramètres, 384 nombres par texte, ~470 Mo
+  prefixe_requete: "query: "                 # les modèles e5 demandent ces préfixes
+  prefixe_passage: "passage: "
+  lot: 32                                    # textes encodés à la fois
+
+# Phase 5 : reranking (cross-encoder multilingue, gratuit, local) appliqué aux meilleurs candidats de l'hybride.
+# NON RETENU (notebook 12, 25/11) : même hit@5 que l'hybride seul (89,3 %), 13 s par question au lieu de 0,8 s.
+reranking:
+  modele: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+  candidats: 30            # passages relus par question (plus = plus juste mais plus lent)
+  max_par_fiche: 2         # variante mesurée dans le notebook 12 ; null pour désactiver
+
+# Phase 4 : modèles (noms de configs/llm.yaml, copié de ChargeDesk ; clés dans .env, jamais commitées).
+llm:
+  champion: flash_lite      # Gemini 3.5 Flash-Lite : le plus juste dans ChargeDesk
+  repli: gpt_oss            # Groq gpt-oss-120b : rapide, petit quota du jour
+
+# Phase 2 : barème et règle de décision, fixés le 20/11/2026 AVANT toute mesure (validés par Rosette-Michèle).
+evaluation:
+  k_recherche: 5            # taux de passage trouvé @5 : le bon passage est-il parmi les 5 premiers ?
+  correspondance: unite     # un passage est « bon » s'il vient d'une fiche ou d'un article attendu
+                            # (robuste aux variantes de découpage, qui changent les numéros de passage)
+  bootstrap:
+    n: 2000
+    seed: 42
+    niveau: 0.95
+  # Phase 3 : le jeu d'évaluation. sha256 vide = brouillon ; rempli = figé (vérifié par un test).
+  jeu:
+    fichier: evaluation/questions_v1.yaml
+    sha256: "0a8a3969f470541caf584e1de1d07760c12912ca19cfffdc5ea95fd585f4fd1a"   # figé le 2026-11-20 : toute retouche du jeu fait échouer les tests
+  # Systèmes comparés sur le test (mis à jour le 10/12, AVANT l'ouverture du test) : le reranking a été écarté
+  # en 5.3 (notebook 12), et la référence prend les consignes v2 pour que seule la recherche diffère (notebook 13).
+  reference: bm25_llm_v2    # recherche par mots-clés + LLM, consignes v2
+  candidat: rag             # recherche hybride (mots + sens) + LLM, consignes v2
+  regle_decision:
+    gain_hit_rate_min_points: 10
+    ic_exclut_zero: true
+    mauvaise_juridiction_max: 0
+    non_appuyees_max: 0.02
+    comportements_corrects_min: 0.90
+    latence_p95_max_s: 10
+
+# Phase 6 : API de démonstration (le système servi est le RAG du test officiel, sans retouche).
+api:
+  delai_s: 5                # délai par appel LLM ; au-delà, on passe au modèle de repli (llm.repli). 7 s → 5 s le 10/12 (FR : 7 s perdues + 3,2 s de repli = 10,2 s)
+  avertissement: "Démonstrateur : informations générales, pas un conseil juridique. Vérifie la source citée."

@@ -1,0 +1,58 @@
+/* Habillage de la démo Streamlit : mêmes couleurs que la page FastAPI (contrastes AA vérifiés) */
+:root { --encre: #2b211c; --doux: #6b5548; --trait: #ecdcc8; --accent: #a8461f; --accent-fonce: #8a3b1a;
+        --accent-clair: #fbe7da; --ok: #2f6a42; --ok-clair: #e4f1e6; --attention: #7a4f00;
+        --attention-clair: #fbeed0; --stop: #9a2f2f; --stop-clair: #f8e1de; }
+.entete { background: linear-gradient(135deg, #f3c9a4 0%, #f7dcc0 55%, #fbeed0 100%); border-radius: 20px;
+          padding: 26px 24px; margin-bottom: 18px; }
+.marque { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.marque img { width: 60px; height: 60px; flex: none; border-radius: 16px; box-shadow: 0 4px 14px rgba(168, 70, 31, .25); }
+.marque h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; padding: 0; color: #3a2418; }
+.marque h1 span { color: var(--accent-fonce); }
+.sous-titre { margin: 0; font-size: 1.05rem; color: #4a3a2a; }
+.bandeau { background: var(--attention-clair); border: 1px solid #efd9a6; color: #4a3a2a; border-radius: 14px;
+           padding: 12px 16px; font-size: .95rem; margin-bottom: 8px; }
+.carte { background: #fff; border: 1px solid var(--trait); border-radius: 18px; padding: 22px; color: var(--encre);
+         box-shadow: 0 2px 10px rgba(122, 79, 0, .06); font-size: 1.05rem; line-height: 1.65; }
+.badge { display: inline-block; font-size: .88rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+.b-repondre { background: var(--ok-clair); color: var(--ok); }
+.b-renvoyer { background: var(--attention-clair); color: var(--attention); }
+.b-refuser, .b-erreur { background: var(--stop-clair); color: var(--stop); }
+.b-preciser_pays { background: var(--accent-clair); color: var(--accent-fonce); }
+.texte { white-space: pre-wrap; margin: 0 0 14px; }
+.renvoi { border-left: 4px solid #e2a55c; background: #fffaf0; border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 0 0 16px; }
+.carte h2 { font-size: 1.08rem; margin: 18px 0 10px; padding: 0; color: var(--encre); }
+.sources { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: 10px; }
+.sources li { border: 1px solid var(--trait); border-radius: 14px; padding: 12px 14px; background: #fffdfa; margin: 0; }
+.sources a { color: var(--accent-fonce); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.meta { color: var(--doux); font-size: .88rem; }
+.carte summary { cursor: pointer; color: var(--doux); font-size: .88rem; }
+.extrait { font-size: .92rem; color: #4a3a2a; white-space: pre-wrap; margin: 8px 0 0; }
+.pied { color: var(--doux); font-size: .85rem; margin-top: 26px; }
+
+/* Widgets Streamlit habillés comme la page FastAPI (police, tailles, carte blanche, boutons) */
+.stApp, .stApp p, .stApp label, .stApp textarea, .stApp button, .stApp h1, .stApp h2 {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] { max-width: 780px; padding-top: 2.5rem; }
+.st-key-formulaire { background: #fff; border: 1px solid var(--trait) !important; border-radius: 18px !important;
+                     padding: 22px 24px !important; box-shadow: 0 2px 10px rgba(122, 79, 0, .06); }
+[data-testid="stWidgetLabel"] p { font-size: 1.05rem !important; font-weight: 700; color: var(--encre); }
+.st-key-pays [data-testid="stButtonGroup"] { width: 100%; }
+.st-key-pays [role="radiogroup"] { display: flex; width: 100%; gap: 12px; }
+.st-key-pays button { flex: 1 1 0; min-width: 160px; max-width: none; min-height: 52px; border: 2px solid var(--trait) !important;
+                      border-radius: 14px !important; background: #fffaf4; color: var(--encre); }
+.st-key-pays button * { overflow: visible; text-overflow: clip; max-width: none; }
+.st-key-pays button[aria-checked="true"] { border-color: var(--accent) !important; background: var(--accent-clair);
+                                           color: var(--accent-fonce); }
+.st-key-pays button[aria-checked="true"] p::before { content: "✓ "; }
+.st-key-pays button p { font-size: 1.05rem !important; font-weight: 700; }
+.stTextArea textarea { font-size: 1.1rem !important; line-height: 1.6; background: #fffdfa; color: var(--encre); }
+[data-testid="stTextAreaRootElement"] { border-radius: 14px; }
+.st-key-exemple button { border-radius: 999px; min-height: 40px; }
+.st-key-exemple button p { font-size: .95rem !important; }
+[data-testid="stBaseButton-primary"] { background: var(--accent); border: 0; border-radius: 14px; min-height: 52px;
+                                       padding: 0 28px; }
+[data-testid="stBaseButton-primary"] p { font-size: 1.1rem !important; font-weight: 700; }
+[data-testid="stBaseButton-primary"]:hover:not(:disabled) { background: var(--accent-fonce); }
+[data-testid="stBaseButton-primary"]:disabled { background: #c9b6a6; color: #fff; }
+.stApp .carte { margin-top: 6px; }

@@ -1,0 +1,17 @@
+# Liste courte de départ. Les versions exactes seront figées par pip freeze dans requirements.txt.
+pyyaml
+pandas
+pyarrow
+lxml
+matplotlib
+pytest
+ipykernel
+nbconvert
+pdfplumber
+pydantic
+bm25s
+PyStemmer
+openai
+python-dotenv
+sentence-transformers
+qdrant-client

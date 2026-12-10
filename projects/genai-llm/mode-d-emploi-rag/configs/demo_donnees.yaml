@@ -1,0 +1,13 @@
+# Données de la démo en ligne (écrit par python -m modedemploi.api.donnees)
+fichier: demo_donnees_2026-12-10.zip
+tag: donnees-demo-2026-12-10
+sha256: df23aff9dde492dfc87d3be945455a132fc43c2206e4d1878e4770d1c88ae67a
+taille_mo: 66.9
+contenu:
+- processed/france/passages_2026-10-29.parquet
+- processed/gabon/passages_2026-11-19.parquet
+- index/multilingual-e5-small/vecteurs.npy
+- index/multilingual-e5-small/ids.parquet
+url: https://github.com/soley000/omr-portfolio/releases/download/donnees-demo-2026-12-10/demo_donnees_2026-12-10.zip
+licences: Service-Public.gouv.fr / DILA (Licence Ouverte v2.0) ; Code du travail du
+  Gabon, JO n°139
