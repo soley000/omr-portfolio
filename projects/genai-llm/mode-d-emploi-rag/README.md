@@ -16,7 +16,7 @@
 | **Problem** | Young employees, apprentices and interns struggle to find which rule applies to them. A general chatbot answers fluently, but without sources, and can apply the rules of the wrong country. |
 | **Approach** | Retrieval-augmented generation over 2,922 Service-Public.gouv.fr fact sheets and the Gabon Labour Code (34,680 passages). The search combines keywords (BM25) and meaning (multilingual embeddings, Qdrant), merged by rank fusion and always filtered by the chosen country. An LLM writes the answer with mandatory citations, or refers or refuses when the texts do not answer. Evaluation used a frozen set of 70 questions (36 dev, 34 test), with an LLM judge checked by hand (97% agreement). |
 | **Key result** | On the 34 test questions, opened once, the right sheet is found in the top 5 passages for 67.9% of questions, against 50% for keyword search (+17.9 points, 95% CI [+3.6; +32.1]). Key facts are present in 74% of answers, against 52%. No answer used the other country's rules. Only 2 of the 5 criteria fixed before measuring are met, so the tool is published as a demonstrator, not as legal advice. |
-| **Stack** | Python, bm25s, sentence-transformers (multilingual-e5-small), Qdrant, Gemini Flash-Lite with a Groq fallback, Pydantic, FastAPI, Streamlit, pytest |
+| **Stack** | Python, bm25s, sentence-transformers (multilingual-e5-small), Qdrant, Gemini Flash-Lite with a Groq fallback, Pydantic, FastAPI, Streamlit, pytest, GitHub Actions |
 | **Context** | Open source, public data (Licence Ouverte v2.0; Gabon Official Journal no. 139) |
 
 ## Live demo

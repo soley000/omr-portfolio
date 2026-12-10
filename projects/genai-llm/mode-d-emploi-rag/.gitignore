@@ -7,3 +7,13 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 /docs/*.html
+
+# Donnees, sorties et notes locales : jamais dans Git
+*.parquet
+*.npy
+*.npz
+*.zip
+*.pdf
+/runs/
+/docs/
+evaluation/verification_juge_dev.csv
